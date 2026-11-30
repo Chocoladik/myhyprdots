@@ -6,11 +6,7 @@
 {
   imports = [
     inputs.dms.homeModules.dank-material-shell
-    inputs.dms-plugin-registry.nixosModules.default
-    #inputs.dcal.homeModules.dank-calendar
-  ];
-  systemd.user.services.dms.Service.Environment = [
-    "YDOTOOL_SOCKET=/run/user/1000/ydotool_socket"
+    inputs.dux-plugin-registry.nixosModules.default
   ];
   programs.dank-material-shell = {
     enable = true;
@@ -21,7 +17,6 @@
     enableAudioWavelength = true;
     enableCalendarEvents = false;
     plugins = {
-      virtualKeyboard.enable = true;
       quickCapture.enable = true;
       dankKDEConnect.enable = true;
       calculator.enable = true;
@@ -32,7 +27,7 @@
     };
   };
 
-  xdg.configFile."DankMaterialShell/settings.json".text = ''
+  xdg.configFile."Dux Shell/settings.json".text = ''
       {
       "lockScreenWidgetInstances": [
         {
@@ -253,6 +248,7 @@
           "showOnLastDisplay": true,
           "position": 1,
           "mode": "compact",
+          "middleClickAction": "close",
           "taskbarAlign": "center",
           "widgetExpansion": "popout",
           "iconSize": 40,
@@ -339,7 +335,7 @@
           "w": 4,
           "h": 1.5,
           "col": 0,
-          "row": 0
+          "row": 1
         },
         {
           "enabled": true,
@@ -347,32 +343,32 @@
           "w": 4,
           "h": 1.5,
           "col": 4,
-          "row": 0,
+          "row": 1,
           "small": false
         },
         {
           "enabled": true,
           "id": "audioOutput",
-          "w": 2,
+          "w": 4,
           "h": 1,
           "col": 0,
-          "row": 1.5
+          "row": 2.5
         },
         {
           "enabled": true,
           "id": "audioInput",
           "w": 2,
           "h": 1,
-          "col": 2,
-          "row": 1.5
+          "col": 0,
+          "row": 3.5
         },
         {
           "enabled": true,
           "id": "doNotDisturb",
-          "w": 4,
+          "w": 2,
           "h": 1,
-          "col": 0,
-          "row": 2.5
+          "col": 2,
+          "row": 3.5
         },
         {
           "id": "plugin_dankKDEConnect",
@@ -380,7 +376,7 @@
           "w": 2,
           "h": 1,
           "col": 4,
-          "row": 1.5,
+          "row": 3.5,
           "small": false
         },
         {
@@ -397,24 +393,24 @@
           "w": 2,
           "h": 1,
           "col": 6,
-          "row": 1.5,
+          "row": 3.5,
           "small": false
         },
         {
           "enabled": true,
           "id": "brightnessSlider",
-          "w": 4,
+          "w": 8,
           "h": 1,
           "col": 0,
-          "row": 3.5
+          "row": 0
         },
         {
           "id": "user",
           "enabled": true,
-          "w": 1,
+          "w": 4,
           "h": 1,
-          "col": 4,
-          "row": 3.5,
+          "col": 0,
+          "row": 4.5,
           "background": true,
           "badge": true,
           "hostname": true,
@@ -426,40 +422,43 @@
           "w": 1,
           "h": 1,
           "small": false,
-          "col": 5,
-          "row": 3.5
+          "col": 4,
+          "row": 4.5
         },
         {
           "id": "lock",
           "enabled": true,
-          "w": 1,
+          "w": 1.5,
           "h": 1,
           "small": false,
-          "col": 6,
-          "row": 3.5
+          "col": 5,
+          "row": 4.5
         },
         {
           "id": "power",
           "enabled": true,
-          "w": 1,
+          "w": 1.5,
           "h": 1,
           "small": false,
-          "col": 7,
-          "row": 3.5
+          "col": 6.5,
+          "row": 4.5
         }
       ],
       "scrollTitleEnabled": false,
+      "audioVisualizerEnabled": true,
       "audioWheelScrollAmount": 2,
       "bluetoothMprisEnabled": true,
       "mediaExcludePlayers": [
         "com.ayugram",
         "chromium-browser",
-        "org.torproject.torbrowser-launcher"
+        "org.torproject.torbrowser-launcher",
+        "app.zen_browser.zen",
+        "org.ladybird.ladybird"
       ],
       "appIdSubstitutions": [],
       "centeringMode": "geometric",
       "clockDateFormat": "ddd d",
-      "appLauncherGridColumns": 4,
+      "appLauncherGridColumns": 5,
       "spotlightSectionViewModes": {
         "apps": "grid",
         "settings": "list"
@@ -467,7 +466,7 @@
       "appDrawerSectionViewModes": {
         "apps": "grid"
       },
-      "dankLauncherV2Size": "micro",
+      "dankLauncherV2Size": "compact",
       "dankLauncherV2ShowSourceBadges": false,
       "dankLauncherV2BorderEnabled": true,
       "dankLauncherV2BorderColor": "secondary",
@@ -528,28 +527,23 @@
         {
           "id": "media",
           "w": 2,
-          "h": 1,
+          "h": 2,
           "col": 1,
-          "row": 1
-        },
-        {
-          "id": "wellbeing",
-          "w": 2,
-          "h": 1
+          "row": 0
         }
       ],
       "dashOptions": {
         "media": {
-          "playerStyle": "material",
           "titleFont": "Notable",
           "panelRows": 5,
           "deviceName": false,
-          "albumArtBackdrop": false,
-          "albumArtAccent": false
+          "artStyle": "rounded",
+          "playerStyle": "material"
         },
         "wallpaper": {
-          "filename": false,
-          "panelRows": 5
+          "panelRows": 5,
+          "layout": "paged",
+          "filename": false
         },
         "wellbeing": {
           "panelRows": 5
@@ -559,18 +553,10 @@
             {
               "id": "conditions",
               "w": 2,
-              "h": 2,
-              "tone": "primary",
-              "city": false,
+              "h": 3,
+              "tone": "secondary",
+              "city": true,
               "col": 0,
-              "row": 0
-            },
-            {
-              "id": "hourly",
-              "w": 2,
-              "h": 2,
-              "forecast": "chart",
-              "col": 2,
               "row": 0
             },
             {
@@ -580,7 +566,7 @@
               "graphics": true,
               "tone": "",
               "col": 1,
-              "row": 2
+              "row": 3
             },
             {
               "id": "pressure",
@@ -589,7 +575,7 @@
               "graphics": true,
               "tone": "",
               "col": 3,
-              "row": 2
+              "row": 3
             },
             {
               "id": "precipitation",
@@ -598,7 +584,7 @@
               "graphics": true,
               "tone": "",
               "col": 0,
-              "row": 2
+              "row": 3
             },
             {
               "id": "uv",
@@ -607,14 +593,28 @@
               "graphics": true,
               "tone": "",
               "col": 2,
-              "row": 2
+              "row": 3
+            },
+            {
+              "id": "daily",
+              "w": 2,
+              "h": 3,
+              "forecast": "chart",
+              "col": 2,
+              "row": 0
             }
           ]
+        },
+        "clock": {
+          "style": "analog",
+          "tone": "secondary",
+          "seconds": true
         }
       },
       "networkPreference": "ethernet",
       "iconThemeDark": "Adwaita",
       "soundVolumeChanged": false,
+      "muteSoundsWhenMediaPlaying": false,
       "acMonitorTimeout": 300,
       "acSuspendTimeout": 1800,
       "batteryMonitorTimeout": 120,
@@ -676,7 +676,13 @@
         }
       ],
       "notificationFocusedMonitor": true,
+      "osdMediaPlaybackEnabled": false,
       "osdIdleInhibitorEnabled": false,
+      "osdMicVolumeEnabled": true,
+      "osdNumLockEnabled": false,
+      "osdKeyboardLayoutEnabled": true,
+      "osdPowerProfileEnabled": false,
+      "osdWorkspaceEnabled": false,
       "updaterIntervalSeconds": 1382023168,
       "updaterIncludeFlatpak": false,
       "screenPreferences": {
@@ -761,12 +767,6 @@
               "mediaShowLyrics": false
             },
             {
-              "enabled": true,
-              "id": "launcherButton",
-              "launcherLogoMode": "os",
-              "launcherLogoColorOverride": "primary"
-            },
-            {
               "id": "privacyIndicator",
               "enabled": true
             }
@@ -811,19 +811,20 @@
             },
             {
               "enabled": true,
-              "id": "battery",
-              "batteryStyle": "ring",
-              "showBatteryPercent": false,
-              "showBatteryPowerDischarging": true,
-              "overflowMode": "bar"
-            },
-            {
-              "enabled": true,
               "id": "controlCenterButton",
               "showAudioIcon": false,
               "showDoNotDisturbIcon": true,
               "showMicPercent": false,
               "overflowMode": "bar"
+            },
+            {
+              "enabled": true,
+              "id": "battery",
+              "batteryStyle": "ring",
+              "showBatteryPercent": false,
+              "showBatteryPowerDischarging": false,
+              "overflowMode": "bar",
+              "background": false
             }
           ],
           "screenPreferences": [
@@ -849,7 +850,7 @@
           "widgetPadding": 8,
           "widgetTransparency": 1,
           "useOverlayLayer": false,
-          "batteryColorMode": "theme",
+          "batteryColorMode": "level",
           "followInterfaceStyle": true,
           "widgetFollowInterfaceStyle": true,
           "widgetStyle": "pills",
@@ -1028,12 +1029,29 @@
         "copy",
         "pin"
       ],
+      "launcherPluginVisibility": {
+        "dms_vpn": {
+          "allowWithoutTrigger": false
+        },
+        "dms_power": {
+          "allowWithoutTrigger": false
+        }
+      },
+      "launcherPluginOrder": [
+        "emojiLauncher",
+        "calculator",
+        "dms_qr_generator",
+        "dms_clipboard_search",
+        "dms_settings_search",
+        "dms_power",
+        "dms_vpn"
+      ],
       "frameEnabled": true,
       "frameThickness": 2,
       "frameRounding": 16,
       "frameBarSize": 60,
       "frameBlurEnabled": false,
-      "frameLauncherEmergeSide": "top",
+      "frameLauncherEmergeSide": "bottom",
       "frameBarInsetPadding": 12,
       "configVersion": 42
     }

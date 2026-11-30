@@ -1,7 +1,5 @@
 {
-  config,
   pkgs,
-  inputs,
   ...
 }:
 
@@ -17,14 +15,14 @@
     ./modules/nixos/users.nix
   ];
 
-  virtualisation.libvirtd.enable = true;
+  virtualisation.libvirtd.enable = false;
 
   nix.settings = {
+    auto-optimise-store = true;
     experimental-features = [
       "nix-command"
       "flakes"
     ];
-    auto-optimise-store = true;
     trusted-users = [
       "root"
       "@wheel"

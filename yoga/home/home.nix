@@ -1,7 +1,5 @@
 {
-  config,
   pkgs,
-  inputs,
   ...
 }:
 
@@ -73,7 +71,7 @@
     imagemagick
     krita
     darktable
-    ausweisapp
+    #ausweisapp
     tesseract
     curl
     papers

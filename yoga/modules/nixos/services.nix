@@ -42,7 +42,7 @@ in
 
 {
   services.flatpak.enable = true;
-  #programs.appimage.enable = true;
+  programs.appimage.enable = true;
 
   services.upower.enable = true;
   services.thermald.enable = true;
@@ -74,9 +74,13 @@ in
   services.ratbagd.enable = true;
   #services.hardware.openrgb.enable = true;
 
-  #services.mullvad-vpn.enable = true;
+  services.mullvad-vpn.enable = true;
   #services.spotifyd.enable = true;
   programs.steam.enable = true;
+  programs.java = {
+    enable = true;
+    package = pkgs.openjdk25;
+  };
 
   services.pipewire = {
     enable = true;
@@ -99,7 +103,7 @@ in
 
   systemd.services.NetworkManager-wait-online.enable = false;
   services.accounts-daemon.enable = true;
-  services.fwupd.enable = true;
+  #services.fwupd.enable = true;
   programs.fuse.userAllowOther = true;
   services.gnome.tinysparql.enable = true;
   services.gnome.localsearch.enable = true;
@@ -132,5 +136,6 @@ in
     openrgb
     pciutils
     usbutils
+    inputs.dux-calendar.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

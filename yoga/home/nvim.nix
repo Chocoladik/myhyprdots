@@ -33,13 +33,10 @@
 
     initLua = ''
       vim.loader.enable()
-
       vim.g.loaded_netrw = 1
       vim.g.loaded_netrwPlugin = 1
-
       vim.g.mapleader = " "
       vim.g.maplocalleader = " "
-
       local o = vim.o
       o.number = true
       o.relativenumber = true
@@ -60,12 +57,12 @@
       vim.schedule(function() o.clipboard = "unnamedplus" end)
 
       vim.pack.add({
-        "https://github.com/AvengeMedia/base46",
+        "https://github.com/duxlabs-dev/base46",
         "https://github.com/nvim-tree/nvim-web-devicons",
         "https://github.com/nvim-tree/nvim-tree.lua",
-        "https://github.com/folke/lazydev.nvim", -- Neovim API types for lua_ls
-        "https://github.com/stevearc/conform.nvim",
-      }, { confirm = false })
+        "https://github.com/folke/lazydev.nvim",
+        "https://github.com/stevearc/conform.nvim"
+      })
 
       require("base46").setup({ transparency = false })
       if not pcall(vim.cmd.colorscheme, "dms") then

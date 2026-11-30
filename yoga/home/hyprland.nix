@@ -132,7 +132,7 @@
 
                hl.plugin.hyprgrass.bind({
                  pattern = { kind = "edge", origin = "down", direction = "up" },
-                 action = hl.dsp.exec_cmd("dms ipc call virtualKeyboard toggle"),
+                 action = hl.dsp.exec_cmd("dms ipc call spotlight toggle"),
                })
 
                -- =====================================================================
@@ -210,7 +210,7 @@
                hl.bind("SUPER + Print", hl.dsp.exec_cmd("dms ipc call quickCapture screenshot window edit"))
                hl.bind("Print", hl.dsp.exec_cmd("dms ipc call quickCapture screenshot region edit"))
                hl.bind("SUPER + F", hl.dsp.exec_cmd("nautilus"))
-               hl.bind("SUPER + ALT + N", hl.dsp.exec_cmd("nautilus -q; nautilus & "))
+               hl.bind("SUPER + ALT + F", hl.dsp.exec_cmd("nautilus -q; nautilus & "))
                hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty"))
                hl.bind("SUPER + P", hl.dsp.exec_cmd("dms ipc call fullscreenPowerMenu toggle"))
 
@@ -244,7 +244,7 @@
                hl.bind("SUPER + V", hl.dsp.exec_cmd("dms ipc call clipboard toggle"))
                hl.bind("SUPER + W", hl.dsp.exec_cmd("dms ipc call dankdash wallpaper"))
                hl.bind("SUPER + L", hl.dsp.exec_cmd("dms ipc call lock lock"))
-               hl.bind("SUPER + N", hl.dsp.exec_cmd("dms ipc call notepad open"))
+               hl.bind("SUPER + N", hl.dsp.exec_cmd("dms ipc call notepad toggle"))
                hl.bind("SUPER + Space", hl.dsp.exec_cmd("hyprctl switchxkblayout at-translated-set-2-keyboard next"), { locked = true })
 
                hl.bind("SUPER + G", function()
